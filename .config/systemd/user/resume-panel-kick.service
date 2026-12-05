@@ -1,0 +1,14 @@
+[Unit]
+Description=Cycle panel DPMS after resume (MBP16,1 dark-panel workaround)
+PartOf=graphical-session.target
+After=graphical-session.target
+# Only on a MacBook Pro running Linux (dotfiles are shared with other machines)
+ConditionFirmware=smbios-field(product_name $= "MacBookPro*")
+
+[Service]
+ExecStart=%h/bin/resume-panel-kick.sh
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

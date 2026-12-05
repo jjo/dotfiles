@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Resume panel kick
+Comment=Cycle panel DPMS after resume (MBP16,1 dark-panel workaround)
+Exec=sh -c 'exec "$HOME/bin/resume-panel-kick.sh" >>"$XDG_RUNTIME_DIR/resume-panel-kick.log" 2>&1'
+OnlyShowIn=COSMIC;
+NoDisplay=true
+X-GNOME-Autostart-enabled=false
