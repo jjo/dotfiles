@@ -1,0 +1,12 @@
+# wluma on MacBookPro16,1 (T2), COSMIC.
+# ALS, idle dimming and the keyboard backlight (:white:kbd_backlight) are
+# auto-discovered. The internal panel needs an explicit entry: its backlight
+# is gmux_backlight, which isn't a child of the i915 eDP-1 connector, so
+# discovery skips it ("no brightness control was detected").
+# capturer = "none": predict from the light sensor only (no screen capture).
+
+[[output.backlight]]
+name = "eDP-1"
+path = "/sys/class/backlight/gmux_backlight"
+capturer = "none"
+gamma = false
