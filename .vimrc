@@ -155,6 +155,9 @@ function! ShowDocumentation()
   endif
 endfunction
 
+"NodeJs 18 workaround:
+let g:coc_node_args = ['--experimental-global-webcrypto']
+
 " Ack.vim settings
 " Use silversearch-ag "ag" instead of perl'ian ack-grep
 let g:ackprg = 'ag --vimgrep'
