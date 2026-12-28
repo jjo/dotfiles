@@ -72,7 +72,7 @@ plugins=(git)
 # Path to your oh-my-zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
 if [[ -z "$_OMZ_LOADED" ]]; then
-    echo "Loading oh-my-zsh..."
+    #echo "Loading oh-my-zsh..."
     source $ZSH/oh-my-zsh.sh
     _OMZ_LOADED=1
 fi
@@ -142,3 +142,8 @@ autoload -Uz compinit && compinit -C
 # kubectl k alias completion (after final compinit - YOLO)
 alias k=kubectl
 compdef k=kubectl 2>/dev/null || true
+
+# ktx completion: bash-style, shared with ~/.bashrc.jjo. Must be (re)registered
+# after the final compinit above, which resets _comps and drops the earlier one.
+autoload -U +X bashcompinit && bashcompinit
+test -f ~/.ktx-completion.sh && source ~/.ktx-completion.sh

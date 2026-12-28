@@ -15,18 +15,17 @@ case $(uname -s) in
         export EDITOR="vim"
     ;;
     Linux)
-        eval $(/home/linuxbrew/.linuxbrew/bin/brew shellenv)
         _direnv_hook() {
           local previous_exit_status=$?;
           trap -- '' SIGINT;
-          eval "$("/home/linuxbrew/.linuxbrew/bin/direnv" export bash)";
+          eval "$(/usr/bin/env direnv export bash)";
           trap - SIGINT;
           return $previous_exit_status;
         }
         if ! [[ "${PROMPT_COMMAND:-}" =~ _direnv_hook ]]; then
           PROMPT_COMMAND="_direnv_hook${PROMPT_COMMAND:+;$PROMPT_COMMAND}"
         fi
-        alias pbcopy='xclip -sel cli'
+        command -v wl-copy >/dev/null 2>&1 && alias pbcopy='wl-copy' || alias pbcopy='xclip -sel cli'
         alias open=xdg-open
     ;;
 esac
@@ -124,3 +123,4 @@ export PATH="/usr/local/opt/gnu-getopt/bin:$PATH"
 export PATH="/usr/local/opt/qt@5/bin:$PATH"
 
 export ZSH_HIGHLIGHT_STYLES[comment]=fg=245
+export RIPGREP_CONFIG_PATH=$HOME/.config/ripgrep/ripgreprc
